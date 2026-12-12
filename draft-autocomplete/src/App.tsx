@@ -22,6 +22,7 @@ function App() {
     handleSuggestionSelect,
     handleModeChange,
     handleBeforeInput,
+    handlePastedText,
   } = useAutocomplete(autocompleteConfig);
 
   return (
@@ -94,11 +95,13 @@ function App() {
       >
         <Editor
           editorState={editorState}
+          stripPastedStyles={mode === "json"}
           onChange={handleEditorChange}
           placeholder={
             mode === "json" ? "Start typing JSON..." : "Start typing..."
           }
           handleBeforeInput={handleBeforeInput}
+          handlePastedText={handlePastedText}
         />
       </div>
 

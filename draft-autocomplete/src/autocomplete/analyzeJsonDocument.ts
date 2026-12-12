@@ -183,22 +183,24 @@ export function analyzeJsonDocument(
     }
 
     if (char === "}" || char === "]") {
-      const parent = stack.pop();
+  const parent = stack[stack.length - 1];
 
-      const expectedKind =
-        char === "}" ? "object" : "array";
+  const expectedKind =
+    char === "}" ? "object" : "array";
 
-      if (!parent || parent.kind !== expectedKind) {
-        return { objects: [], values: [] };
-      }
+  if (!parent || parent.kind !== expectedKind) {
+    break;
+  }
 
-      if (parent.kind === "object") {
-        parent.scope.end = i;
-      }
+  stack.pop();
 
-      i++;
-      continue;
-    }
+  if (parent.kind === "object") {
+    parent.scope.end = i;
+  }
+
+  i++;
+  continue;
+}
 
     if (char === ",") {
       const parent = stack[stack.length - 1];

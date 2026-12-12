@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import type { KeyboardEvent } from "react";
-import { EditorState, Modifier } from "draft-js";
+import { EditorState, Modifier, ContentState } from "draft-js";
 import type { DraftHandleValue } from "draft-js";
 import { useSuggestionPosition } from "./useSuggestionPosition";
 import { getJsonEditorInput } from "./getJsonEditorInput";
@@ -9,7 +9,7 @@ import { insertJsonSuggestion } from "./insertJsonSuggestion";
 import { analyzeJsonDocument } from "./analyzeJsonDocument";
 import { getDocumentSuggestions } from "./getDocumentSuggestions";
 import { getConfiguredSuggestions } from "./suggestions";
-import { getJsonIndentation } from "./jsonIndentation";
+import { getJsonIndentation, getIndentUnit } from "./jsonIndentation";
 
 import type { JsonSuggestion } from "./suggestions";
 import type { AutocompleteConfig } from "./configuration";
@@ -46,6 +46,43 @@ export function useAutocomplete(config: AutocompleteConfig) {
             },
         [content, mode],
     );
+
+    function handlePastedText(
+    text: string,
+    _html: string | undefined,
+    currentState: EditorState,
+): DraftHandleValue {
+    if (mode !== "json") {
+        return "not-handled";
+    }
+
+    const normalizedText = text.replace(/\r\n?/g, "\n");
+
+    const fragment = ContentState
+        .createFromText(normalizedText)
+        .getBlockMap();
+
+    const nextContent = Modifier.replaceWithFragment(
+        currentState.getCurrentContent(),
+        currentState.getSelection(),
+        fragment,
+    );
+
+    const nextState = EditorState.push(
+        currentState,
+        nextContent,
+        "insert-fragment",
+    );
+
+    const focusedState = EditorState.forceSelection(
+        nextState,
+        nextContent.getSelectionAfter(),
+    );
+
+    handleEditorChange(focusedState);
+
+    return "handled";
+}
 
     const documentSuggestions = useMemo(
         () =>
@@ -252,6 +289,19 @@ export function useAutocomplete(config: AutocompleteConfig) {
             setIsDismissed(false);
         }
 
+        console.table(
+    nextState
+        .getCurrentContent()
+        .getBlocksAsArray()
+        .map((block, index) => ({
+            index,
+            key: block.getKey(),
+            type: block.getType(),
+            text: JSON.stringify(block.getText()),
+            length: block.getLength(),
+        }))
+);
+
         setEditorState(nextState);
     }
 
@@ -404,17 +454,23 @@ export function useAutocomplete(config: AutocompleteConfig) {
     }
     function insertTab(): boolean {
         const selection = editorState.getSelection();
+        const indentUnit =
+    mode === "json"
+        ? getIndentUnit(
+            editorState.getCurrentContent().getPlainText("\n")
+        )
+        : "\t";
 
         if (!selection.isCollapsed()) {
             return false;
         }
 
         const nextContent = Modifier.insertText(
-            editorState.getCurrentContent(),
-            selection,
-            "\t",
-            editorState.getCurrentInlineStyle(),
-        );
+    editorState.getCurrentContent(),
+    selection,
+    indentUnit,
+    editorState.getCurrentInlineStyle(),
+);
 
         const nextState = EditorState.push(
             editorState,
@@ -534,5 +590,6 @@ export function useAutocomplete(config: AutocompleteConfig) {
         handleSuggestionSelect,
         handleModeChange,
         handleBeforeInput,
+        handlePastedText,
     };
 }
