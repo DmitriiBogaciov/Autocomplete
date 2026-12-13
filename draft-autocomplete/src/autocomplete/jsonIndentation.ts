@@ -114,7 +114,7 @@ export function getJsonIndentation(
     text: string,
     cursor: number,
 ): JsonIndentation | null {
-    
+
     if (!Number.isInteger(cursor) || cursor < 0 || cursor > text.length) {
         return null;
     }
@@ -129,7 +129,7 @@ export function getJsonIndentation(
 
     if (!containers) { return null }
 
-    const lastContainer = containers[containers.length -1];
+    const lastContainer = containers[containers.length - 1];
 
     if (!lastContainer) {
         return {

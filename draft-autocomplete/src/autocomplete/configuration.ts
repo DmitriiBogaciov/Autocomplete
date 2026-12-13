@@ -74,8 +74,11 @@ function asNumber(
 }
 
 function asScalar(value: unknown, location: string): Scalar {
+  if (value === null) {
+    return null;
+  }
+
   if (
-    value === null ||
     typeof value === "string" ||
     typeof value === "boolean" ||
     (typeof value === "number" && Number.isFinite(value))
@@ -106,9 +109,9 @@ export function parseSuggestionGroup(
           part === null
             ? null
             : asString(
-                part,
-                `objectPaths[${pathIndex}][${index}]`,
-              ),
+              part,
+              `objectPaths[${pathIndex}][${index}]`,
+            ),
       ),
   );
 
@@ -202,27 +205,27 @@ export function parseSuggestionGroup(
       const when = entry.when === undefined
         ? undefined
         : asArray(entry.when, `${valueLocation}.when`).map(
-            (rawCondition, conditionIndex) => {
-              const conditionLocation =
-                `${valueLocation}.when[${conditionIndex}]`;
+          (rawCondition, conditionIndex) => {
+            const conditionLocation =
+              `${valueLocation}.when[${conditionIndex}]`;
 
-              const condition = asObject(
-                rawCondition,
-                conditionLocation,
-              );
+            const condition = asObject(
+              rawCondition,
+              conditionLocation,
+            );
 
-              return {
-                property: asString(
-                  condition.property,
-                  `${conditionLocation}.property`,
-                ),
-                equals: asScalar(
-                  condition.equals,
-                  `${conditionLocation}.equals`,
-                ),
-              };
-            },
-          );
+            return {
+              property: asString(
+                condition.property,
+                `${conditionLocation}.property`,
+              ),
+              equals: asScalar(
+                condition.equals,
+                `${conditionLocation}.equals`,
+              ),
+            };
+          },
+        );
 
       // Наша текущая проверка условий работает с соседями
       // значения свойства, а не с элементами массива.

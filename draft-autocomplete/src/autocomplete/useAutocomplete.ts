@@ -48,41 +48,41 @@ export function useAutocomplete(config: AutocompleteConfig) {
     );
 
     function handlePastedText(
-    text: string,
-    _html: string | undefined,
-    currentState: EditorState,
-): DraftHandleValue {
-    if (mode !== "json") {
-        return "not-handled";
+        text: string,
+        _html: string | undefined,
+        currentState: EditorState,
+    ): DraftHandleValue {
+        if (mode !== "json") {
+            return "not-handled";
+        }
+
+        const normalizedText = text.replace(/\r\n?/g, "\n");
+
+        const fragment = ContentState
+            .createFromText(normalizedText)
+            .getBlockMap();
+
+        const nextContent = Modifier.replaceWithFragment(
+            currentState.getCurrentContent(),
+            currentState.getSelection(),
+            fragment,
+        );
+
+        const nextState = EditorState.push(
+            currentState,
+            nextContent,
+            "insert-fragment",
+        );
+
+        const focusedState = EditorState.forceSelection(
+            nextState,
+            nextContent.getSelectionAfter(),
+        );
+
+        handleEditorChange(focusedState);
+
+        return "handled";
     }
-
-    const normalizedText = text.replace(/\r\n?/g, "\n");
-
-    const fragment = ContentState
-        .createFromText(normalizedText)
-        .getBlockMap();
-
-    const nextContent = Modifier.replaceWithFragment(
-        currentState.getCurrentContent(),
-        currentState.getSelection(),
-        fragment,
-    );
-
-    const nextState = EditorState.push(
-        currentState,
-        nextContent,
-        "insert-fragment",
-    );
-
-    const focusedState = EditorState.forceSelection(
-        nextState,
-        nextContent.getSelectionAfter(),
-    );
-
-    handleEditorChange(focusedState);
-
-    return "handled";
-}
 
     const documentSuggestions = useMemo(
         () =>
@@ -290,17 +290,17 @@ export function useAutocomplete(config: AutocompleteConfig) {
         }
 
         console.table(
-    nextState
-        .getCurrentContent()
-        .getBlocksAsArray()
-        .map((block, index) => ({
-            index,
-            key: block.getKey(),
-            type: block.getType(),
-            text: JSON.stringify(block.getText()),
-            length: block.getLength(),
-        }))
-);
+            nextState
+                .getCurrentContent()
+                .getBlocksAsArray()
+                .map((block, index) => ({
+                    index,
+                    key: block.getKey(),
+                    type: block.getType(),
+                    text: JSON.stringify(block.getText()),
+                    length: block.getLength(),
+                }))
+        );
 
         setEditorState(nextState);
     }
@@ -455,22 +455,22 @@ export function useAutocomplete(config: AutocompleteConfig) {
     function insertTab(): boolean {
         const selection = editorState.getSelection();
         const indentUnit =
-    mode === "json"
-        ? getIndentUnit(
-            editorState.getCurrentContent().getPlainText("\n")
-        )
-        : "\t";
+            mode === "json"
+                ? getIndentUnit(
+                    editorState.getCurrentContent().getPlainText("\n")
+                )
+                : "\t";
 
         if (!selection.isCollapsed()) {
             return false;
         }
 
         const nextContent = Modifier.insertText(
-    editorState.getCurrentContent(),
-    selection,
-    indentUnit,
-    editorState.getCurrentInlineStyle(),
-);
+            editorState.getCurrentContent(),
+            selection,
+            indentUnit,
+            editorState.getCurrentInlineStyle(),
+        );
 
         const nextState = EditorState.push(
             editorState,

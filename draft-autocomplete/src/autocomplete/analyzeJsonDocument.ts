@@ -29,15 +29,15 @@ export type JsonDocumentAnalysis = {
 
 type Frame =
   | {
-      kind: "object";
-      scope: ObjectScope;
-      currentKey: string | null;
-    }
+    kind: "object";
+    scope: ObjectScope;
+    currentKey: string | null;
+  }
   | {
-      kind: "array";
-      path: JsonPath;
-      index: number;
-    };
+    kind: "array";
+    path: JsonPath;
+    index: number;
+  };
 
 export function analyzeJsonDocument(
   text: string,
@@ -183,24 +183,24 @@ export function analyzeJsonDocument(
     }
 
     if (char === "}" || char === "]") {
-  const parent = stack[stack.length - 1];
+      const parent = stack[stack.length - 1];
 
-  const expectedKind =
-    char === "}" ? "object" : "array";
+      const expectedKind =
+        char === "}" ? "object" : "array";
 
-  if (!parent || parent.kind !== expectedKind) {
-    break;
-  }
+      if (!parent || parent.kind !== expectedKind) {
+        break;
+      }
 
-  stack.pop();
+      stack.pop();
 
-  if (parent.kind === "object") {
-    parent.scope.end = i;
-  }
+      if (parent.kind === "object") {
+        parent.scope.end = i;
+      }
 
-  i++;
-  continue;
-}
+      i++;
+      continue;
+    }
 
     if (char === ",") {
       const parent = stack[stack.length - 1];
@@ -232,11 +232,11 @@ export function analyzeJsonDocument(
     try {
       const value: unknown = JSON.parse(text.slice(start, i));
 
-      if (
-        value === null ||
-        typeof value === "boolean" ||
-        (typeof value === "number" && Number.isFinite(value))
-      ) {
+      if (value === null) {
+        rememberValue(null, start, i);
+      } else if (typeof value === "boolean") {
+        rememberValue(value, start, i);
+      } else if (typeof value === "number" && Number.isFinite(value)) {
         rememberValue(value, start, i);
       } else {
         break;
