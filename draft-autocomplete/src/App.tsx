@@ -123,6 +123,7 @@ function App() {
       )}
 
       <div
+        data-testid="editor-container"
         ref={editorContainerRef}
         onKeyDownCapture={handleKeyDown}
         style={{
@@ -152,6 +153,7 @@ function App() {
         suggestionPosition &&
         createPortal(
           <ul
+            data-testid="suggestion-list"
             ref={suggestionListRef}
             style={{
               position: "fixed",

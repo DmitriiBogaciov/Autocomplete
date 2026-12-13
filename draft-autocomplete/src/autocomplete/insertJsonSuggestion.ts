@@ -1,8 +1,4 @@
-import {
-  EditorState,
-  Modifier,
-  SelectionState,
-} from "draft-js";
+import { EditorState, Modifier, SelectionState } from "draft-js";
 import type { ContentState } from "draft-js";
 import type { JsonSuggestion } from "./suggestions";
 import { getJsonEditorInput } from "./getJsonEditorInput";
@@ -55,9 +51,7 @@ function findStringRange(
 
       // Проверяем, что после кавычки находится
       // правдоподобная граница токена.
-      const remainder = text
-        .slice(end)
-        .replace(/^[\x20\t\r\n]*/, "");
+      const remainder = text.slice(end).replace(/^[\x20\t\r\n]*/, "");
 
       const next = remainder[0];
 
@@ -152,10 +146,7 @@ function findTokenRange(
     const start = cursor - query.length;
     let end = cursor;
 
-    while (
-      end < text.length &&
-      !/[\x20\t\r\n,}\]]/.test(text[end])
-    ) {
+    while (end < text.length && !/[\x20\t\r\n,}\]]/.test(text[end])) {
       end++;
     }
 
@@ -164,10 +155,7 @@ function findTokenRange(
 
   let start = cursor;
 
-  while (
-    start < text.length &&
-    /[ \t]/.test(text[start])
-  ) {
+  while (start < text.length && /[ \t]/.test(text[start])) {
     start++;
   }
   if (text[start] === '"') {
@@ -177,10 +165,7 @@ function findTokenRange(
   if (start < text.length && /[-0-9tfn]/.test(text[start])) {
     let end = start;
 
-    while (
-      end < text.length &&
-      !/[\x20\t\r\n,}\]]/.test(text[end])
-    ) {
+    while (end < text.length && !/[\x20\t\r\n,}\]]/.test(text[end])) {
       end++;
     }
 
@@ -232,8 +217,7 @@ function getPropertyIndent(
 
   if (currentObject) {
     for (const property of currentObject.properties) {
-      const lineStart =
-        text.lastIndexOf("\n", property.start - 1) + 1;
+      const lineStart = text.lastIndexOf("\n", property.start - 1) + 1;
 
       const prefix = text.slice(lineStart, property.start);
 
@@ -264,10 +248,7 @@ export function insertJsonSuggestion(
 
   const context = getJsonContext(input.text, input.cursor);
 
-  if (
-    context.kind === "none" ||
-    context.kind !== suggestion.kind
-  ) {
+  if (context.kind === "none" || context.kind !== suggestion.kind) {
     return editorState;
   }
 
@@ -286,9 +267,7 @@ export function insertJsonSuggestion(
   const lastPathPart = context.path[context.path.length - 1];
 
   const isArrayValue =
-    context.kind === "value" &&
-    typeof lastPathPart === "number";
-
+    context.kind === "value" && typeof lastPathPart === "number";
 
   let indentation = "";
 
@@ -311,10 +290,7 @@ export function insertJsonSuggestion(
 
         range.start = lineStart;
       } else {
-        const layout = getJsonIndentation(
-          input.text,
-          input.cursor,
-        );
+        const layout = getJsonIndentation(input.text, input.cursor);
 
         if (layout !== null) {
           indentation = layout.indent;
@@ -334,10 +310,7 @@ export function insertJsonSuggestion(
     const existingColon = suffix.match(/^[\x20\t\r\n]*:[\x20\t\r\n]*/);
 
     if (existingColon) {
-      caret =
-        range.start +
-        replacement.length +
-        existingColon[0].length;
+      caret = range.start + replacement.length + existingColon[0].length;
     } else {
       replacement += ": ";
       caret = range.start + replacement.length;
@@ -372,7 +345,7 @@ export function insertJsonSuggestion(
   const nextState = EditorState.push(
     editorState,
     nextContent,
-    "insert-characters",
+    "insert-fragment",
   );
 
   const target = locateOffset(nextContent, caret);
