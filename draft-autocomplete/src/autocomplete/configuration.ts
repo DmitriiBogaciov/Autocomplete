@@ -227,8 +227,6 @@ export function parseSuggestionGroup(
           },
         );
 
-      // Наша текущая проверка условий работает с соседями
-      // значения свойства, а не с элементами массива.
       if (arrayItems && when && when.length > 0) {
         throw new Error(
           `${valueLocation}: when для элементов массива пока не поддерживается`,
