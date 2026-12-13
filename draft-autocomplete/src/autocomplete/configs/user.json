@@ -1,0 +1,254 @@
+{
+  "id": "user",
+  "label": "Users",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "users"
+    ],
+    [
+      "user"
+    ],
+    [
+      "profile"
+    ],
+    [
+      "users",
+      null
+    ],
+    [
+      "user",
+      null
+    ],
+    [
+      "profile",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "userId",
+      "description": "User identifier.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "username",
+      "description": "Account username.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "email",
+      "description": "Email address.",
+      "priority": 6,
+      "contextWeight": 2
+    },
+    {
+      "name": "firstName",
+      "description": "Given name.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "lastName",
+      "description": "Family name.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "role",
+      "description": "Account role.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "reader",
+          "priority": 10
+        },
+        {
+          "value": "author",
+          "priority": 9
+        },
+        {
+          "value": "moderator",
+          "priority": 8
+        },
+        {
+          "value": "admin",
+          "priority": 7
+        },
+        {
+          "value": "user",
+          "priority": 6
+        },
+        {
+          "value": "guest",
+          "priority": 5
+        },
+        {
+          "value": "editor",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "description": "Account status.",
+      "priority": 5,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "active",
+          "priority": 10
+        },
+        {
+          "value": "inactive",
+          "priority": 9
+        },
+        {
+          "value": "pending",
+          "priority": 8
+        },
+        {
+          "value": "suspended",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "verified",
+      "description": "Account verification state.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "language",
+      "description": "Preferred language.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": "cs",
+          "priority": 10
+        },
+        {
+          "value": "en",
+          "priority": 9
+        },
+        {
+          "value": "ru",
+          "priority": 8
+        },
+        {
+          "value": "de",
+          "priority": 7
+        },
+        {
+          "value": "fr",
+          "priority": 6
+        },
+        {
+          "value": "ro",
+          "priority": 5
+        },
+        {
+          "value": "sk",
+          "priority": 4
+        },
+        {
+          "value": "pl",
+          "priority": 3
+        },
+        {
+          "value": "es",
+          "priority": 2
+        },
+        {
+          "value": "it",
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "name": "permissions",
+      "description": "Account permissions.",
+      "priority": 5,
+      "contextWeight": 2,
+      "arrayItems": true,
+      "values": [
+        {
+          "value": "read",
+          "priority": 10
+        },
+        {
+          "value": "write",
+          "priority": 9
+        },
+        {
+          "value": "create",
+          "priority": 8
+        },
+        {
+          "value": "update",
+          "priority": 7
+        },
+        {
+          "value": "delete",
+          "priority": 6
+        },
+        {
+          "value": "manage",
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "description": "Contact phone number.",
+      "priority": 4,
+      "contextWeight": 1
+    },
+    {
+      "name": "timezone",
+      "description": "Preferred time zone.",
+      "priority": 4,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": "Europe/Prague",
+          "priority": 10
+        },
+        {
+          "value": "Europe/London",
+          "priority": 9
+        },
+        {
+          "value": "Europe/Bucharest",
+          "priority": 8
+        },
+        {
+          "value": "UTC",
+          "priority": 7
+        },
+        {
+          "value": "America/New_York",
+          "priority": 6
+        }
+      ]
+    }
+  ]
+}

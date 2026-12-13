@@ -1,7 +1,26 @@
 {
   "id": "api",
   "label": "API operations",
-  "objectPaths": [[], [null]],
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "operations"
+    ],
+    [
+      "endpoints"
+    ],
+    [
+      "operations",
+      null
+    ],
+    [
+      "endpoints",
+      null
+    ]
+  ],
   "properties": [
     {
       "name": "method",
@@ -9,11 +28,42 @@
       "priority": 10,
       "contextWeight": 3,
       "values": [
-        { "value": "GET", "priority": 10 },
-        { "value": "POST", "priority": 9 },
-        { "value": "PUT", "priority": 8 },
-        { "value": "PATCH", "priority": 7 },
-        { "value": "DELETE", "priority": 6 }
+        {
+          "value": "GET",
+          "priority": 10
+        },
+        {
+          "value": "POST",
+          "priority": 9
+        },
+        {
+          "value": "PUT",
+          "priority": 8
+        },
+        {
+          "value": "PATCH",
+          "priority": 7
+        },
+        {
+          "value": "DELETE",
+          "priority": 6
+        },
+        {
+          "value": "HEAD",
+          "priority": 5
+        },
+        {
+          "value": "OPTIONS",
+          "priority": 4
+        },
+        {
+          "value": "TRACE",
+          "priority": 3
+        },
+        {
+          "value": "CONNECT",
+          "priority": 2
+        }
       ]
     },
     {
@@ -22,8 +72,54 @@
       "priority": 9,
       "contextWeight": 2,
       "values": [
-        { "value": "/users", "priority": 10 },
-        { "value": "/products", "priority": 9 }
+        {
+          "value": "/users",
+          "priority": 10
+        },
+        {
+          "value": "/products",
+          "priority": 9
+        },
+        {
+          "value": "/orders",
+          "priority": 8
+        },
+        {
+          "value": "/auth/login",
+          "priority": 7
+        },
+        {
+          "value": "/auth/logout",
+          "priority": 6
+        },
+        {
+          "value": "/health",
+          "priority": 5
+        },
+        {
+          "value": "/api/v1/users",
+          "priority": 4
+        },
+        {
+          "value": "/api/v1/products",
+          "priority": 3
+        },
+        {
+          "value": "/api/v1/orders",
+          "priority": 2
+        },
+        {
+          "value": "/categories",
+          "priority": 1
+        },
+        {
+          "value": "/search",
+          "priority": 1
+        },
+        {
+          "value": "/profile",
+          "priority": 1
+        }
       ]
     },
     {
@@ -36,14 +132,70 @@
           "value": "Returns a list of available resources.",
           "priority": 10,
           "when": [
-            { "property": "method", "equals": "GET" }
+            {
+              "property": "method",
+              "equals": "GET"
+            }
           ]
         },
         {
           "value": "Creates a new resource.",
           "priority": 10,
           "when": [
-            { "property": "method", "equals": "POST" }
+            {
+              "property": "method",
+              "equals": "POST"
+            }
+          ]
+        },
+        {
+          "value": "Replaces an existing resource.",
+          "priority": 10,
+          "when": [
+            {
+              "property": "method",
+              "equals": "PUT"
+            }
+          ]
+        },
+        {
+          "value": "Updates selected resource fields.",
+          "priority": 10,
+          "when": [
+            {
+              "property": "method",
+              "equals": "PATCH"
+            }
+          ]
+        },
+        {
+          "value": "Removes an existing resource.",
+          "priority": 10,
+          "when": [
+            {
+              "property": "method",
+              "equals": "DELETE"
+            }
+          ]
+        },
+        {
+          "value": "Returns response headers.",
+          "priority": 10,
+          "when": [
+            {
+              "property": "method",
+              "equals": "HEAD"
+            }
+          ]
+        },
+        {
+          "value": "Returns supported communication options.",
+          "priority": 10,
+          "when": [
+            {
+              "property": "method",
+              "equals": "OPTIONS"
+            }
           ]
         }
       ]
@@ -66,6 +218,279 @@
         {
           "value": "404 Not Found: requested resource does not exist.",
           "priority": 8
+        },
+        {
+          "value": "403 Forbidden",
+          "priority": 7
+        },
+        {
+          "value": "409 Conflict",
+          "priority": 6
+        },
+        {
+          "value": "422 Unprocessable Content",
+          "priority": 5
+        },
+        {
+          "value": "429 Too Many Requests",
+          "priority": 4
+        },
+        {
+          "value": "500 Internal Server Error",
+          "priority": 3
+        },
+        {
+          "value": "503 Service Unavailable",
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "name": "statusCode",
+      "description": "HTTP response status code.",
+      "priority": 7,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 200,
+          "priority": 10
+        },
+        {
+          "value": 201,
+          "priority": 9
+        },
+        {
+          "value": 202,
+          "priority": 8
+        },
+        {
+          "value": 204,
+          "priority": 7
+        },
+        {
+          "value": 301,
+          "priority": 6
+        },
+        {
+          "value": 302,
+          "priority": 5
+        },
+        {
+          "value": 304,
+          "priority": 4
+        },
+        {
+          "value": 400,
+          "priority": 3
+        },
+        {
+          "value": 401,
+          "priority": 2
+        },
+        {
+          "value": 403,
+          "priority": 1
+        },
+        {
+          "value": 404,
+          "priority": 1
+        },
+        {
+          "value": 405,
+          "priority": 1
+        },
+        {
+          "value": 409,
+          "priority": 1
+        },
+        {
+          "value": 415,
+          "priority": 1
+        },
+        {
+          "value": 422,
+          "priority": 1
+        },
+        {
+          "value": 429,
+          "priority": 1
+        },
+        {
+          "value": 500,
+          "priority": 1
+        },
+        {
+          "value": 502,
+          "priority": 1
+        },
+        {
+          "value": 503,
+          "priority": 1
+        },
+        {
+          "value": 504,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "name": "contentType",
+      "description": "Media type of the request or response.",
+      "priority": 7,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "application/json",
+          "priority": 10
+        },
+        {
+          "value": "application/xml",
+          "priority": 9
+        },
+        {
+          "value": "text/plain",
+          "priority": 8
+        },
+        {
+          "value": "text/html",
+          "priority": 7
+        },
+        {
+          "value": "multipart/form-data",
+          "priority": 6
+        },
+        {
+          "value": "application/x-www-form-urlencoded",
+          "priority": 5
+        },
+        {
+          "value": "application/octet-stream",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "timeout",
+      "description": "Request timeout in milliseconds.",
+      "priority": 5,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": 1000,
+          "priority": 10
+        },
+        {
+          "value": 3000,
+          "priority": 9
+        },
+        {
+          "value": 5000,
+          "priority": 8
+        },
+        {
+          "value": 10000,
+          "priority": 7
+        },
+        {
+          "value": 30000,
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "authenticated",
+      "description": "Whether authentication is required.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "API version.",
+      "priority": 4,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "v1",
+          "priority": 10
+        },
+        {
+          "value": "v2",
+          "priority": 9
+        },
+        {
+          "value": "v3",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "Operation tags.",
+      "priority": 4,
+      "contextWeight": 0,
+      "arrayItems": true,
+      "values": [
+        {
+          "value": "users",
+          "priority": 10
+        },
+        {
+          "value": "products",
+          "priority": 9
+        },
+        {
+          "value": "orders",
+          "priority": 8
+        },
+        {
+          "value": "auth",
+          "priority": 7
+        },
+        {
+          "value": "admin",
+          "priority": 6
+        },
+        {
+          "value": "public",
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "name": "cacheControl",
+      "description": "HTTP cache policy.",
+      "priority": 4,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": "no-cache",
+          "priority": 10
+        },
+        {
+          "value": "no-store",
+          "priority": 9
+        },
+        {
+          "value": "public",
+          "priority": 8
+        },
+        {
+          "value": "private",
+          "priority": 7
+        },
+        {
+          "value": "max-age=3600",
+          "priority": 6
         }
       ]
     }

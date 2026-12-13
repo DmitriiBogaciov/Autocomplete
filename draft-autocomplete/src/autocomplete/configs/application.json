@@ -1,0 +1,234 @@
+{
+  "id": "application",
+  "label": "Application",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "application"
+    ],
+    [
+      "app"
+    ],
+    [
+      "settings"
+    ],
+    [
+      "application",
+      null
+    ],
+    [
+      "app",
+      null
+    ],
+    [
+      "settings",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "appName",
+      "description": "Application name.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "version",
+      "description": "Application version.",
+      "priority": 5,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "1.0.0",
+          "priority": 10
+        },
+        {
+          "value": "1.1.0",
+          "priority": 9
+        },
+        {
+          "value": "2.0.0",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "description": "Interface theme.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "light",
+          "priority": 10
+        },
+        {
+          "value": "dark",
+          "priority": 9
+        },
+        {
+          "value": "system",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "locale",
+      "description": "Application locale.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "cs-CZ",
+          "priority": 10
+        },
+        {
+          "value": "en-US",
+          "priority": 9
+        },
+        {
+          "value": "en-GB",
+          "priority": 8
+        },
+        {
+          "value": "ru-RU",
+          "priority": 7
+        },
+        {
+          "value": "de-DE",
+          "priority": 6
+        },
+        {
+          "value": "ro-RO",
+          "priority": 5
+        },
+        {
+          "value": "sk-SK",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "Whether debug mode is enabled.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": false,
+          "priority": 10
+        },
+        {
+          "value": true,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "enabled",
+      "description": "Whether the feature is enabled.",
+      "priority": 4,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "pageSize",
+      "description": "Default page size.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 10,
+          "priority": 10
+        },
+        {
+          "value": 20,
+          "priority": 9
+        },
+        {
+          "value": 25,
+          "priority": 8
+        },
+        {
+          "value": 50,
+          "priority": 7
+        },
+        {
+          "value": 100,
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "dateFormat",
+      "description": "Date display format.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "YYYY-MM-DD",
+          "priority": 10
+        },
+        {
+          "value": "DD.MM.YYYY",
+          "priority": 9
+        },
+        {
+          "value": "DD/MM/YYYY",
+          "priority": 8
+        },
+        {
+          "value": "MM/DD/YYYY",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "description": "Enabled feature names.",
+      "priority": 5,
+      "contextWeight": 2,
+      "arrayItems": true,
+      "values": [
+        {
+          "value": "search",
+          "priority": 10
+        },
+        {
+          "value": "notifications",
+          "priority": 9
+        },
+        {
+          "value": "analytics",
+          "priority": 8
+        },
+        {
+          "value": "autocomplete",
+          "priority": 7
+        },
+        {
+          "value": "darkMode",
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "description": "Application description.",
+      "priority": 4,
+      "contextWeight": 0
+    }
+  ]
+}

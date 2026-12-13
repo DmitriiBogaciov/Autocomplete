@@ -1,0 +1,216 @@
+{
+  "id": "address",
+  "label": "Addresses",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "address"
+    ],
+    [
+      "addresses"
+    ],
+    [
+      "billingAddress"
+    ],
+    [
+      "shippingAddress"
+    ],
+    [
+      "address",
+      null
+    ],
+    [
+      "addresses",
+      null
+    ],
+    [
+      "billingAddress",
+      null
+    ],
+    [
+      "shippingAddress",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "street",
+      "description": "Street name.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "houseNumber",
+      "description": "House number.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "city",
+      "description": "City name.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "Prague",
+          "priority": 10
+        },
+        {
+          "value": "Brno",
+          "priority": 9
+        },
+        {
+          "value": "Ostrava",
+          "priority": 8
+        },
+        {
+          "value": "Plzen",
+          "priority": 7
+        },
+        {
+          "value": "Bratislava",
+          "priority": 6
+        },
+        {
+          "value": "Vienna",
+          "priority": 5
+        },
+        {
+          "value": "Berlin",
+          "priority": 4
+        },
+        {
+          "value": "London",
+          "priority": 3
+        },
+        {
+          "value": "Bucharest",
+          "priority": 2
+        },
+        {
+          "value": "Chisinau",
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "name": "postalCode",
+      "description": "Postal code.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "country",
+      "description": "Country code.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "CZ",
+          "priority": 10
+        },
+        {
+          "value": "SK",
+          "priority": 9
+        },
+        {
+          "value": "DE",
+          "priority": 8
+        },
+        {
+          "value": "AT",
+          "priority": 7
+        },
+        {
+          "value": "PL",
+          "priority": 6
+        },
+        {
+          "value": "RO",
+          "priority": 5
+        },
+        {
+          "value": "MD",
+          "priority": 4
+        },
+        {
+          "value": "GB",
+          "priority": 3
+        },
+        {
+          "value": "US",
+          "priority": 2
+        },
+        {
+          "value": "FR",
+          "priority": 1
+        },
+        {
+          "value": "IT",
+          "priority": 1
+        },
+        {
+          "value": "ES",
+          "priority": 1
+        },
+        {
+          "value": "PT",
+          "priority": 1
+        },
+        {
+          "value": "NL",
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "description": "Administrative region.",
+      "priority": 4,
+      "contextWeight": 1
+    },
+    {
+      "name": "addressType",
+      "description": "Address purpose.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "billing",
+          "priority": 10
+        },
+        {
+          "value": "shipping",
+          "priority": 9
+        },
+        {
+          "value": "home",
+          "priority": 8
+        },
+        {
+          "value": "work",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "primary",
+      "description": "Whether this is the primary address.",
+      "priority": 4,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    }
+  ]
+}

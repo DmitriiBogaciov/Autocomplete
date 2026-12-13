@@ -1,7 +1,26 @@
 {
   "id": "products",
   "label": "Products",
-  "objectPaths": [[], [null]],
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "products"
+    ],
+    [
+      "items"
+    ],
+    [
+      "products",
+      null
+    ],
+    [
+      "items",
+      null
+    ]
+  ],
   "properties": [
     {
       "name": "sku",
@@ -15,8 +34,42 @@
       "priority": 9,
       "contextWeight": 2,
       "values": [
-        { "value": 100 },
-        { "value": 250 }
+        {
+          "value": 100,
+          "priority": 10
+        },
+        {
+          "value": 250,
+          "priority": 9
+        },
+        {
+          "value": 0,
+          "priority": 8
+        },
+        {
+          "value": 9.99,
+          "priority": 7
+        },
+        {
+          "value": 19.99,
+          "priority": 6
+        },
+        {
+          "value": 49.99,
+          "priority": 5
+        },
+        {
+          "value": 99.99,
+          "priority": 4
+        },
+        {
+          "value": 500,
+          "priority": 3
+        },
+        {
+          "value": 1000,
+          "priority": 2
+        }
       ]
     },
     {
@@ -25,9 +78,365 @@
       "priority": 8,
       "contextWeight": 1,
       "values": [
-        { "value": "EUR" },
-        { "value": "USD" },
-        { "value": "CZK" }
+        {
+          "value": "EUR",
+          "priority": 10
+        },
+        {
+          "value": "USD",
+          "priority": 9
+        },
+        {
+          "value": "CZK",
+          "priority": 8
+        },
+        {
+          "value": "GBP",
+          "priority": 7
+        },
+        {
+          "value": "PLN",
+          "priority": 6
+        },
+        {
+          "value": "CHF",
+          "priority": 5
+        },
+        {
+          "value": "RON",
+          "priority": 4
+        },
+        {
+          "value": "MDL",
+          "priority": 3
+        },
+        {
+          "value": "JPY",
+          "priority": 2
+        },
+        {
+          "value": "CAD",
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "description": "Product name.",
+      "priority": 5,
+      "contextWeight": 0
+    },
+    {
+      "name": "category",
+      "description": "Product category.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "electronics",
+          "priority": 10
+        },
+        {
+          "value": "clothing",
+          "priority": 9
+        },
+        {
+          "value": "food",
+          "priority": 8
+        },
+        {
+          "value": "books",
+          "priority": 7
+        },
+        {
+          "value": "home",
+          "priority": 6
+        },
+        {
+          "value": "sports",
+          "priority": 5
+        },
+        {
+          "value": "toys",
+          "priority": 4
+        },
+        {
+          "value": "beauty",
+          "priority": 3
+        },
+        {
+          "value": "office",
+          "priority": 2
+        },
+        {
+          "value": "garden",
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "name": "stock",
+      "description": "Available stock quantity.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 0,
+          "priority": 10
+        },
+        {
+          "value": 1,
+          "priority": 9
+        },
+        {
+          "value": 5,
+          "priority": 8
+        },
+        {
+          "value": 10,
+          "priority": 7
+        },
+        {
+          "value": 25,
+          "priority": 6
+        },
+        {
+          "value": 50,
+          "priority": 5
+        },
+        {
+          "value": 100,
+          "priority": 4
+        },
+        {
+          "value": 500,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "name": "unit",
+      "description": "Unit of measurement.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": "pcs",
+          "priority": 10
+        },
+        {
+          "value": "kg",
+          "priority": 9
+        },
+        {
+          "value": "g",
+          "priority": 8
+        },
+        {
+          "value": "l",
+          "priority": 7
+        },
+        {
+          "value": "ml",
+          "priority": 6
+        },
+        {
+          "value": "m",
+          "priority": 5
+        },
+        {
+          "value": "cm",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "available",
+      "description": "Product availability.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "discount",
+      "description": "Percentage discount.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": 0,
+          "priority": 10
+        },
+        {
+          "value": 5,
+          "priority": 9
+        },
+        {
+          "value": 10,
+          "priority": 8
+        },
+        {
+          "value": 15,
+          "priority": 7
+        },
+        {
+          "value": 20,
+          "priority": 6
+        },
+        {
+          "value": 25,
+          "priority": 5
+        },
+        {
+          "value": 30,
+          "priority": 4
+        },
+        {
+          "value": 50,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "name": "taxRate",
+      "description": "Example tax percentage.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": 0,
+          "priority": 10
+        },
+        {
+          "value": 10,
+          "priority": 9
+        },
+        {
+          "value": 12,
+          "priority": 8
+        },
+        {
+          "value": 15,
+          "priority": 7
+        },
+        {
+          "value": 20,
+          "priority": 6
+        },
+        {
+          "value": 21,
+          "priority": 5
+        },
+        {
+          "value": 23,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "brand",
+      "description": "Product brand.",
+      "priority": 4,
+      "contextWeight": 0
+    },
+    {
+      "name": "barcode",
+      "description": "Product barcode.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "weight",
+      "description": "Product weight.",
+      "priority": 4,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": 0.1,
+          "priority": 10
+        },
+        {
+          "value": 0.25,
+          "priority": 9
+        },
+        {
+          "value": 0.5,
+          "priority": 8
+        },
+        {
+          "value": 1,
+          "priority": 7
+        },
+        {
+          "value": 2,
+          "priority": 6
+        },
+        {
+          "value": 5,
+          "priority": 5
+        },
+        {
+          "value": 10,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "condition",
+      "description": "Product condition.",
+      "priority": 4,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": "new",
+          "priority": 10
+        },
+        {
+          "value": "used",
+          "priority": 9
+        },
+        {
+          "value": "refurbished",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "description": "Product tags.",
+      "priority": 4,
+      "contextWeight": 0,
+      "arrayItems": true,
+      "values": [
+        {
+          "value": "new",
+          "priority": 10
+        },
+        {
+          "value": "sale",
+          "priority": 9
+        },
+        {
+          "value": "featured",
+          "priority": 8
+        },
+        {
+          "value": "seasonal",
+          "priority": 7
+        },
+        {
+          "value": "bestseller",
+          "priority": 6
+        }
       ]
     }
   ]

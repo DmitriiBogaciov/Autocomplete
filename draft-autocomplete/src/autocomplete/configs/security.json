@@ -1,0 +1,238 @@
+{
+  "id": "security",
+  "label": "Security",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "security"
+    ],
+    [
+      "auth"
+    ],
+    [
+      "authentication"
+    ],
+    [
+      "security",
+      null
+    ],
+    [
+      "auth",
+      null
+    ],
+    [
+      "authentication",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "authType",
+      "description": "Authentication scheme.",
+      "priority": 6,
+      "contextWeight": 3,
+      "values": [
+        {
+          "value": "bearer",
+          "priority": 10
+        },
+        {
+          "value": "basic",
+          "priority": 9
+        },
+        {
+          "value": "oauth2",
+          "priority": 8
+        },
+        {
+          "value": "apiKey",
+          "priority": 7
+        },
+        {
+          "value": "session",
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "algorithm",
+      "description": "Example signing algorithm.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "HS256",
+          "priority": 10
+        },
+        {
+          "value": "RS256",
+          "priority": 9
+        },
+        {
+          "value": "ES256",
+          "priority": 8
+        },
+        {
+          "value": "EdDSA",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "accessTokenTtl",
+      "description": "Access token lifetime in seconds.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 300,
+          "priority": 10
+        },
+        {
+          "value": 900,
+          "priority": 9
+        },
+        {
+          "value": 1800,
+          "priority": 8
+        },
+        {
+          "value": 3600,
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "refreshTokenTtl",
+      "description": "Refresh token lifetime in seconds.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 86400,
+          "priority": 10
+        },
+        {
+          "value": 604800,
+          "priority": 9
+        },
+        {
+          "value": 2592000,
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "issuer",
+      "description": "Token issuer.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "audience",
+      "description": "Token audience.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "requireMfa",
+      "description": "Whether MFA is required.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "rateLimit",
+      "description": "Request limit.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 10,
+          "priority": 10
+        },
+        {
+          "value": 50,
+          "priority": 9
+        },
+        {
+          "value": 100,
+          "priority": 8
+        },
+        {
+          "value": 500,
+          "priority": 7
+        },
+        {
+          "value": 1000,
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "allowedOrigins",
+      "description": "Allowed origins.",
+      "priority": 5,
+      "contextWeight": 2,
+      "arrayItems": true,
+      "values": [
+        {
+          "value": "http://localhost:3000",
+          "priority": 10
+        },
+        {
+          "value": "http://localhost:5173",
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "secureCookies",
+      "description": "Whether cookies require HTTPS.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "sameSite",
+      "description": "Cookie SameSite setting.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "strict",
+          "priority": 10
+        },
+        {
+          "value": "lax",
+          "priority": 9
+        },
+        {
+          "value": "none",
+          "priority": 8
+        }
+      ]
+    }
+  ]
+}

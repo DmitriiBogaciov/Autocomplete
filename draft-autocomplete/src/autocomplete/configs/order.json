@@ -1,0 +1,268 @@
+{
+  "id": "order",
+  "label": "Orders",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "orders"
+    ],
+    [
+      "order"
+    ],
+    [
+      "orders",
+      null
+    ],
+    [
+      "order",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "orderId",
+      "description": "Order identifier.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "orderNumber",
+      "description": "Order reference number.",
+      "priority": 6,
+      "contextWeight": 3
+    },
+    {
+      "name": "status",
+      "description": "Order status.",
+      "priority": 6,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "pending",
+          "priority": 10
+        },
+        {
+          "value": "confirmed",
+          "priority": 9
+        },
+        {
+          "value": "processing",
+          "priority": 8
+        },
+        {
+          "value": "shipped",
+          "priority": 7
+        },
+        {
+          "value": "delivered",
+          "priority": 6
+        },
+        {
+          "value": "cancelled",
+          "priority": 5
+        },
+        {
+          "value": "refunded",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "paymentMethod",
+      "description": "Payment method.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "card",
+          "priority": 10
+        },
+        {
+          "value": "cash",
+          "priority": 9
+        },
+        {
+          "value": "bank_transfer",
+          "priority": 8
+        },
+        {
+          "value": "paypal",
+          "priority": 7
+        },
+        {
+          "value": "apple_pay",
+          "priority": 6
+        },
+        {
+          "value": "google_pay",
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "name": "paymentStatus",
+      "description": "Payment status.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "pending",
+          "priority": 10
+        },
+        {
+          "value": "paid",
+          "priority": 9
+        },
+        {
+          "value": "failed",
+          "priority": 8
+        },
+        {
+          "value": "refunded",
+          "priority": 7
+        },
+        {
+          "value": "authorized",
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "shippingMethod",
+      "description": "Delivery method.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "standard",
+          "priority": 10
+        },
+        {
+          "value": "express",
+          "priority": 9
+        },
+        {
+          "value": "pickup",
+          "priority": 8
+        },
+        {
+          "value": "courier",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "quantity",
+      "description": "Ordered quantity.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": 1,
+          "priority": 10
+        },
+        {
+          "value": 2,
+          "priority": 9
+        },
+        {
+          "value": 3,
+          "priority": 8
+        },
+        {
+          "value": 5,
+          "priority": 7
+        },
+        {
+          "value": 10,
+          "priority": 6
+        },
+        {
+          "value": 20,
+          "priority": 5
+        },
+        {
+          "value": 50,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "total",
+      "description": "Order total.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": 0,
+          "priority": 10
+        },
+        {
+          "value": 100,
+          "priority": 9
+        },
+        {
+          "value": 250,
+          "priority": 8
+        },
+        {
+          "value": 500,
+          "priority": 7
+        },
+        {
+          "value": 1000,
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "currency",
+      "description": "Order currency.",
+      "priority": 5,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "EUR",
+          "priority": 10
+        },
+        {
+          "value": "USD",
+          "priority": 9
+        },
+        {
+          "value": "CZK",
+          "priority": 8
+        },
+        {
+          "value": "GBP",
+          "priority": 7
+        },
+        {
+          "value": "PLN",
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "trackingNumber",
+      "description": "Shipment tracking number.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "customerId",
+      "description": "Customer identifier.",
+      "priority": 5,
+      "contextWeight": 2
+    },
+    {
+      "name": "notes",
+      "description": "Order notes.",
+      "priority": 3,
+      "contextWeight": 0
+    }
+  ]
+}

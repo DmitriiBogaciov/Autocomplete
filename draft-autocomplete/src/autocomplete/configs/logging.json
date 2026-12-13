@@ -1,0 +1,230 @@
+{
+  "id": "logging",
+  "label": "Logging",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "logging"
+    ],
+    [
+      "logger"
+    ],
+    [
+      "logs"
+    ],
+    [
+      "logging",
+      null
+    ],
+    [
+      "logger",
+      null
+    ],
+    [
+      "logs",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "level",
+      "description": "Logging severity.",
+      "priority": 6,
+      "contextWeight": 3,
+      "values": [
+        {
+          "value": "trace",
+          "priority": 10
+        },
+        {
+          "value": "debug",
+          "priority": 9
+        },
+        {
+          "value": "info",
+          "priority": 8
+        },
+        {
+          "value": "warn",
+          "priority": 7
+        },
+        {
+          "value": "error",
+          "priority": 6
+        },
+        {
+          "value": "fatal",
+          "priority": 5
+        },
+        {
+          "value": "silent",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "description": "Log output format.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "json",
+          "priority": 10
+        },
+        {
+          "value": "text",
+          "priority": 9
+        },
+        {
+          "value": "pretty",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "destination",
+      "description": "Log destination.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "stdout",
+          "priority": 10
+        },
+        {
+          "value": "stderr",
+          "priority": 9
+        },
+        {
+          "value": "file",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "filename",
+      "description": "Log file path.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "app.log",
+          "priority": 10
+        },
+        {
+          "value": "error.log",
+          "priority": 9
+        },
+        {
+          "value": "access.log",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "rotation",
+      "description": "Log rotation period.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "daily",
+          "priority": 10
+        },
+        {
+          "value": "weekly",
+          "priority": 9
+        },
+        {
+          "value": "monthly",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "maxFiles",
+      "description": "Number of retained log files.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 3,
+          "priority": 10
+        },
+        {
+          "value": 7,
+          "priority": 9
+        },
+        {
+          "value": 14,
+          "priority": 8
+        },
+        {
+          "value": 30,
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "timestamp",
+      "description": "Include timestamps.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "enabled",
+      "description": "Whether logging is enabled.",
+      "priority": 4,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "redact",
+      "description": "Fields excluded from logs.",
+      "priority": 5,
+      "contextWeight": 2,
+      "arrayItems": true,
+      "values": [
+        {
+          "value": "password",
+          "priority": 10
+        },
+        {
+          "value": "token",
+          "priority": 9
+        },
+        {
+          "value": "authorization",
+          "priority": 8
+        },
+        {
+          "value": "cookie",
+          "priority": 7
+        }
+      ]
+    }
+  ]
+}

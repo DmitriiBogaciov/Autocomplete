@@ -1,0 +1,229 @@
+{
+  "id": "database",
+  "label": "Database",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "database"
+    ],
+    [
+      "databases"
+    ],
+    [
+      "connection"
+    ],
+    [
+      "database",
+      null
+    ],
+    [
+      "databases",
+      null
+    ],
+    [
+      "connection",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "driver",
+      "description": "Database driver.",
+      "priority": 6,
+      "contextWeight": 3,
+      "values": [
+        {
+          "value": "postgresql",
+          "priority": 10
+        },
+        {
+          "value": "mysql",
+          "priority": 9
+        },
+        {
+          "value": "sqlite",
+          "priority": 8
+        },
+        {
+          "value": "mongodb",
+          "priority": 7
+        },
+        {
+          "value": "redis",
+          "priority": 6
+        },
+        {
+          "value": "mariadb",
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "name": "host",
+      "description": "Database host.",
+      "priority": 5,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "localhost",
+          "priority": 10
+        },
+        {
+          "value": "127.0.0.1",
+          "priority": 9
+        },
+        {
+          "value": "db",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "port",
+      "description": "Database port.",
+      "priority": 5,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": 5432,
+          "priority": 10
+        },
+        {
+          "value": 3306,
+          "priority": 9
+        },
+        {
+          "value": 27017,
+          "priority": 8
+        },
+        {
+          "value": 6379,
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "database",
+      "description": "Database name.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "app",
+          "priority": 10
+        },
+        {
+          "value": "development",
+          "priority": 9
+        },
+        {
+          "value": "test",
+          "priority": 8
+        },
+        {
+          "value": "production",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "username",
+      "description": "Database user.",
+      "priority": 5,
+      "contextWeight": 0
+    },
+    {
+      "name": "password",
+      "description": "Database password placeholder.",
+      "priority": 4,
+      "contextWeight": 0
+    },
+    {
+      "name": "ssl",
+      "description": "Whether to use TLS.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "poolSize",
+      "description": "Connection pool size.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 1,
+          "priority": 10
+        },
+        {
+          "value": 5,
+          "priority": 9
+        },
+        {
+          "value": 10,
+          "priority": 8
+        },
+        {
+          "value": 20,
+          "priority": 7
+        },
+        {
+          "value": 50,
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "connectionTimeout",
+      "description": "Connection timeout in milliseconds.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 1000,
+          "priority": 10
+        },
+        {
+          "value": 5000,
+          "priority": 9
+        },
+        {
+          "value": 10000,
+          "priority": 8
+        },
+        {
+          "value": 30000,
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "synchronize",
+      "description": "Whether to synchronize schema automatically.",
+      "priority": 4,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": false,
+          "priority": 10
+        },
+        {
+          "value": true,
+          "priority": 9
+        }
+      ]
+    }
+  ]
+}

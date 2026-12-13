@@ -1,0 +1,254 @@
+{
+  "id": "server",
+  "label": "Server",
+  "objectPaths": [
+    [],
+    [
+      null
+    ],
+    [
+      "server"
+    ],
+    [
+      "servers"
+    ],
+    [
+      "server",
+      null
+    ],
+    [
+      "servers",
+      null
+    ]
+  ],
+  "properties": [
+    {
+      "name": "host",
+      "description": "Listening host.",
+      "priority": 6,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": "localhost",
+          "priority": 10
+        },
+        {
+          "value": "127.0.0.1",
+          "priority": 9
+        },
+        {
+          "value": "0.0.0.0",
+          "priority": 8
+        }
+      ]
+    },
+    {
+      "name": "port",
+      "description": "Listening port.",
+      "priority": 6,
+      "contextWeight": 0,
+      "values": [
+        {
+          "value": 3000,
+          "priority": 10
+        },
+        {
+          "value": 3001,
+          "priority": 9
+        },
+        {
+          "value": 4000,
+          "priority": 8
+        },
+        {
+          "value": 5173,
+          "priority": 7
+        },
+        {
+          "value": 8000,
+          "priority": 6
+        },
+        {
+          "value": 8080,
+          "priority": 5
+        },
+        {
+          "value": 8443,
+          "priority": 4
+        },
+        {
+          "value": 443,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "name": "protocol",
+      "description": "Server protocol.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "http",
+          "priority": 10
+        },
+        {
+          "value": "https",
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "environment",
+      "description": "Runtime environment.",
+      "priority": 6,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "development",
+          "priority": 10
+        },
+        {
+          "value": "test",
+          "priority": 9
+        },
+        {
+          "value": "staging",
+          "priority": 8
+        },
+        {
+          "value": "production",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "workers",
+      "description": "Number of workers.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 1,
+          "priority": 10
+        },
+        {
+          "value": 2,
+          "priority": 9
+        },
+        {
+          "value": 4,
+          "priority": 8
+        },
+        {
+          "value": 8,
+          "priority": 7
+        },
+        {
+          "value": 16,
+          "priority": 6
+        }
+      ]
+    },
+    {
+      "name": "cors",
+      "description": "Whether CORS is enabled.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "compression",
+      "description": "Whether compression is enabled.",
+      "priority": 5,
+      "contextWeight": 1,
+      "values": [
+        {
+          "value": true,
+          "priority": 10
+        },
+        {
+          "value": false,
+          "priority": 9
+        }
+      ]
+    },
+    {
+      "name": "keepAliveTimeout",
+      "description": "Keep-alive timeout in milliseconds.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": 1000,
+          "priority": 10
+        },
+        {
+          "value": 5000,
+          "priority": 9
+        },
+        {
+          "value": 10000,
+          "priority": 8
+        },
+        {
+          "value": 60000,
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "maxBodySize",
+      "description": "Maximum request body size.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "1mb",
+          "priority": 10
+        },
+        {
+          "value": "5mb",
+          "priority": 9
+        },
+        {
+          "value": "10mb",
+          "priority": 8
+        },
+        {
+          "value": "50mb",
+          "priority": 7
+        }
+      ]
+    },
+    {
+      "name": "healthCheck",
+      "description": "Health check endpoint.",
+      "priority": 5,
+      "contextWeight": 2,
+      "values": [
+        {
+          "value": "/health",
+          "priority": 10
+        },
+        {
+          "value": "/healthz",
+          "priority": 9
+        },
+        {
+          "value": "/ready",
+          "priority": 8
+        }
+      ]
+    }
+  ]
+}
