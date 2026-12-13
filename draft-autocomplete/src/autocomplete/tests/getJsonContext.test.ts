@@ -1,3 +1,5 @@
+import { describe, it, expect } from "vitest";
+
 import { getJsonContext } from "../getJsonContext";
 import type { JsonContext } from "../getJsonContext";
 
@@ -7,12 +9,11 @@ type TestCase = {
   expected: JsonContext;
 };
 
-// Символ │ обозначает курсор и удаляется перед проверкой.
 function extractCursor(input: string) {
   const cursor = input.indexOf("│");
 
   if (cursor === -1 || input.indexOf("│", cursor + 1) !== -1) {
-    throw new Error("В примере должен быть ровно один символ │");
+    throw new Error("Expected exactly one cursor marker");
   }
 
   return {
@@ -21,31 +22,9 @@ function extractCursor(input: string) {
   };
 }
 
-function contextsEqual(
-  actual: JsonContext,
-  expected: JsonContext,
-): boolean {
-  if (actual.kind !== expected.kind) {
-    return false;
-  }
-
-  if (actual.kind === "none" || expected.kind === "none") {
-    return actual.kind === expected.kind;
-  }
-
-  return (
-    actual.query === expected.query &&
-    actual.insideString === expected.insideString &&
-    actual.path.length === expected.path.length &&
-    actual.path.every(
-      (part, index) => part === expected.path[index],
-    )
-  );
-}
-
 const cases: TestCase[] = [
   {
-    name: "Свойство в пустом объекте",
+    name: "Detects a property context in an empty object",
     input: "{ │ }",
     expected: {
       kind: "property",
@@ -55,7 +34,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Ввод имени свойства",
+    name: "Detects a partially typed property name",
     input: '{"met│"}',
     expected: {
       kind: "property",
@@ -65,7 +44,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Значение после двоеточия",
+    name: "Detects a value context after a colon",
     input: '{"method": │}',
     expected: {
       kind: "value",
@@ -75,7 +54,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Ввод строкового значения",
+    name: "Detects a partially typed string value",
     input: '{"method": "GE│"}',
     expected: {
       kind: "value",
@@ -85,7 +64,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Курсор в середине значения",
+    name: "Detects the cursor in the middle of a value",
     input: '{"method": "PO│ST"}',
     expected: {
       kind: "value",
@@ -95,14 +74,14 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "После закрывающей кавычки значения",
+    name: "Returns no context after a closing quotation mark",
     input: '{"method": "GET"│}',
     expected: {
       kind: "none",
     },
   },
   {
-    name: "Свойство вложенного объекта",
+    name: "Detects a property inside a nested object",
     input: '{"author": {"na│"}}',
     expected: {
       kind: "property",
@@ -112,7 +91,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Значение во втором объекте массива",
+    name: "Detects a value in the second object of an array",
     input: '[{"name": "Alice"}, {"name": "Al│"}]',
     expected: {
       kind: "value",
@@ -122,7 +101,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Второй элемент массива значений",
+    name: "Detects the second element of a value array",
     input: '{"errors": ["First", "Sec│"]}',
     expected: {
       kind: "value",
@@ -132,7 +111,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Скобки и запятая внутри строки не меняют структуру",
+    name: "Ignores structural characters inside strings",
     input: '{"description": "Example: {x}, [y]", "me│"}',
     expected: {
       kind: "property",
@@ -142,7 +121,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Экранированные кавычки внутри значения",
+    name: "Handles escaped quotation marks inside a string",
     input: String.raw`{"description": "Say \"hello\"│"}`,
     expected: {
       kind: "value",
@@ -152,7 +131,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Незакрытая строка",
+    name: "Handles an unclosed string",
     input: '{"description": "Ret│',
     expected: {
       kind: "value",
@@ -162,14 +141,14 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Незавершённое Unicode-экранирование",
+    name: "Returns no context for an incomplete Unicode escape",
     input: String.raw`{"description": "\u00│`,
     expected: {
       kind: "none",
     },
   },
   {
-    name: "Ввод числа",
+    name: "Detects a partially typed numeric value",
     input: '{"timeout": 30│}',
     expected: {
       kind: "value",
@@ -179,7 +158,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Ввод boolean",
+    name: "Detects a partially typed boolean value",
     input: '{"enabled": tr│}',
     expected: {
       kind: "value",
@@ -189,7 +168,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Восстановление после запятой в объекте",
+    name: "Recovers from a trailing comma in an object",
     input: '[{"name": "Alice",}, {"method": "│"}]',
     expected: {
       kind: "value",
@@ -199,7 +178,7 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Восстановление после запятой в массиве",
+    name: "Recovers from a trailing comma in an array",
     input: '{"errors": ["Example",], "method": "│"}',
     expected: {
       kind: "value",
@@ -209,21 +188,21 @@ const cases: TestCase[] = [
     },
   },
   {
-    name: "Отсутствующее значение не считается завершённым",
+    name: "Does not treat a missing value as complete",
     input: '[{"name": }, {"method": "│"}]',
     expected: {
       kind: "none",
     },
   },
   {
-    name: "Двойная запятая",
+    name: "Returns no context after consecutive commas",
     input: '{"method": "GET",, "pa│"}',
     expected: {
       kind: "none",
     },
   },
   {
-    name: "Перепутанные закрывающие скобки",
+    name: "Returns no context for mismatched closing brackets",
     input: '{"errors": [} │',
     expected: {
       kind: "none",
@@ -231,34 +210,12 @@ const cases: TestCase[] = [
   },
 ];
 
-export function runJsonContextChecks() {
-  let passed = 0;
+describe("JSON context analysis", () => {
+  it.each(cases)("$name", ({ input, expected }) => {
+    const { text, cursor } = extractCursor(input);
 
-  for (const test of cases) {
-    const { text, cursor } = extractCursor(test.input);
+    const actual = getJsonContext(text, cursor);
 
-    try {
-      const actual = getJsonContext(text, cursor);
-
-      if (contextsEqual(actual, test.expected)) {
-        passed++;
-        console.log(`✓ ${test.name}`);
-      } else {
-        console.error(`✗ ${test.name}`, {
-          input: test.input,
-          expected: test.expected,
-          actual,
-        });
-      }
-    } catch (error) {
-      console.error(`✗ ${test.name}: исключение`, error);
-    }
-  }
-
-  console.log(`Пройдено: ${passed}/${cases.length}`);
-
-  return {
-    passed,
-    failed: cases.length - passed,
-  };
-}
+    expect(actual).toEqual(expected);
+  });
+});

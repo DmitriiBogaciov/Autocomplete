@@ -1,3 +1,5 @@
+import { describe, it, expect } from "vitest";
+
 import { getJsonContext } from "../getJsonContext";
 import { analyzeJsonDocument } from "../analyzeJsonDocument";
 import { getDocumentSuggestions } from "../getDocumentSuggestions";
@@ -31,15 +33,15 @@ function value(
   return {
     kind: "value",
     id: `configured-value:${JSON.stringify(item)}`,
-    label: typeof item === "string" ? item : JSON.stringify(item),
+    label: typeof item === "string"
+      ? item
+      : JSON.stringify(item),
     description: "",
     priority,
     value: item,
   };
 }
 
-// Идентификаторы для сравнения результатов.
-// Число 3000 и строка "3000" здесь различаются.
 function p(name: string): string {
   return `property:${name}`;
 }
@@ -106,7 +108,7 @@ type TestCase = {
 
 const cases: TestCase[] = [
   {
-    name: "Пустой запрос показывает все настроенные свойства",
+    name: "Returns all configured properties for an empty query",
     input: "{ │ }",
     rules: configuredRules,
     expected: [
@@ -116,7 +118,7 @@ const cases: TestCase[] = [
     ],
   },
   {
-    name: "Уже существующее свойство исключается",
+    name: "Excludes an existing property from suggestions",
     input: '{"method": "GET", "│"}',
     rules: configuredRules,
     expected: [
@@ -125,7 +127,7 @@ const cases: TestCase[] = [
     ],
   },
   {
-    name: "Свойство справа от курсора тоже исключается",
+    name: "Excludes an existing property after the cursor",
     input: '{"│", "method": "GET"}',
     rules: configuredRules,
     expected: [
@@ -134,132 +136,132 @@ const cases: TestCase[] = [
     ],
   },
   {
-    name: "Редактируемое имя остаётся среди подсказок",
+    name: "Preserves the currently edited property in suggestions",
     input: '{"met│hod": "GET"}',
     rules: configuredRules,
     expected: [p("method")],
   },
   {
-    name: "Неизвестное конфигурации свойство берётся из соседа",
+    name: "Retrieves an unconfigured property from a sibling object",
     input: '[{"timeout": 3000}, {"ti│"}]',
     expected: [p("timeout")],
   },
   {
-    name: "Свойства вложенного объекта не поднимаются наружу",
+    name: "Does not expose nested properties at the outer level",
     input: '[{"author": {"name": "Alice"}}, {│}]',
     expected: [p("author")],
   },
   {
-    name: "Свойства соответствующих вложенных объектов используются",
+    name: "Retrieves properties from matching nested objects",
     input:
       '[{"author": {"name": "Alice"}}, {"author": {"na│"}}]',
     expected: [p("name")],
   },
   {
-    name: "Разные вложенные пути не смешиваются",
+    name: "Does not mix properties from different nested paths",
     input:
       '[{"company": {"name": "Acme"}}, {"author": {"na│"}}]',
     expected: [],
   },
   {
-    name: "Свойство из конфигурации и документа не дублируется",
+    name: "Deduplicates configured and document-derived properties",
     input: '[{"timeout": 3000}, {"time│"}]',
     rules: configuredRules,
     expected: [p("timeout")],
   },
   {
-    name: "Повторное значение из нескольких объектов объединяется",
+    name: "Deduplicates repeated values from multiple objects",
     input:
       '[{"name": "Alice"}, {"name": "Alice"}, {"name": "│"}]',
     expected: [v("Alice")],
   },
   {
-    name: "Вложенное значение предлагается по соответствующему пути",
+    name: "Retrieves nested values from matching paths",
     input:
       '[{"author": {"name": "Alice"}}, {"author": {"name": "│"}}]',
     expected: [v("Alice")],
   },
   {
-    name: "Значения разных свойств не смешиваются",
+    name: "Does not mix values from different properties",
     input: '[{"city": "Prague"}, {"name": "│"}]',
     expected: [],
   },
   {
-    name: "Строка и число остаются разными значениями",
+    name: "Distinguishes numeric and string values",
     input:
       '[{"timeout": 3000}, {"timeout": "3000"}, {"timeout": │}]',
     expected: [v(3000), v("3000")],
   },
   {
-    name: "Boolean и null сохраняют тип",
+    name: "Preserves boolean and null value types",
     input:
       '[{"result": true}, {"result": null}, {"result": │}]',
     expected: [v(true), v(null)],
   },
   {
-    name: "Текущее значение не предлагает само себя",
+    name: "Does not suggest the currently edited value itself",
     input: '[{"name": "Al│ice"}]',
     expected: [],
   },
   {
-    name: "Поиск значения работает по вхождению",
+    name: "Matches values by substring",
     input:
       '[{"error": "Missing access token"}, {"error": "token│"}]',
     expected: [v("Missing access token")],
   },
   {
-    name: "Условие GET выбирает описание получения",
+    name: "Selects the retrieval description for the GET condition",
     input: '{"method": "GET", "description": "│"}',
     rules: configuredRules,
     expected: [v("Returns data.")],
   },
   {
-    name: "Условие POST выбирает описание создания",
+    name: "Selects the creation description for the POST condition",
     input: '{"method": "POST", "description": "│"}',
     rules: configuredRules,
     expected: [v("Creates a resource.")],
   },
   {
-    name: "Условие учитывает свойство справа от курсора",
+    name: "Evaluates conditions using properties after the cursor",
     input: '{"description": "│", "method": "GET"}',
     rules: configuredRules,
     expected: [v("Returns data.")],
   },
   {
-    name: "Метод соседнего объекта не влияет на условие",
+    name: "Ignores sibling object properties when evaluating conditions",
     input:
       '[{"method": "POST"}, {"method": "GET", "description": "│"}]',
     rules: configuredRules,
     expected: [v("Returns data.")],
   },
   {
-    name: "Без method условные предложения не появляются",
+    name: "Excludes conditional suggestions when the required property is missing",
     input: '{"description": "│"}',
     rules: configuredRules,
     expected: [],
   },
   {
-    name: "При повторяющемся method условие не угадывается",
+    name: "Rejects ambiguous conditions caused by duplicate properties",
     input:
       '{"method": "GET", "method": "POST", "description": "│"}',
     rules: configuredRules,
     expected: [],
   },
   {
-    name: "Одинаковое значение из конфигурации и документа объединяется",
+    name: "Deduplicates configured and document-derived values",
     input: '[{"method": "GET"}, {"method": "│"}]',
     rules: configuredRules,
     expected: [v("GET"), v("POST")],
   },
   {
-    name: "При пустом запросе учитывается приоритет",
+    name: "Ranks suggestions by priority when the query is empty",
     input: '{"method": "│"}',
     rules: configuredRules,
     expected: [v("GET"), v("POST")],
     checkOrder: true,
   },
   {
-    name: "Совпадение по началу выше совпадения внутри слова",
+    name: "Ranks prefix matches above substring matches",
     input: '{"error": "token│"}',
     rules: [
       {
@@ -278,18 +280,19 @@ const cases: TestCase[] = [
     checkOrder: true,
   },
   {
-    name: "При отсутствии контекста список пуст",
+    name: "Returns an empty suggestion list when no context is available",
     input: '{"method": "GET"│}',
     rules: configuredRules,
     expected: [],
   },
 ];
 
+// Extracts the cursor position and removes its marker.
 function extractCursor(input: string) {
   const cursor = input.indexOf("│");
 
   if (cursor === -1 || input.indexOf("│", cursor + 1) !== -1) {
-    throw new Error("Нужен ровно один символ │");
+    throw new Error("Expected exactly one cursor marker");
   }
 
   return {
@@ -298,77 +301,43 @@ function extractCursor(input: string) {
   };
 }
 
-export function runJsonSuggestionsChecks() {
-  let passed = 0;
+describe("JSON suggestion generation", () => {
+  it.each(cases)("$name", (test) => {
+    const { text, cursor } = extractCursor(test.input);
 
-  for (const test of cases) {
-    try {
-      const { text, cursor } = extractCursor(test.input);
+    const context = getJsonContext(text, cursor);
 
-      const context = getJsonContext(text, cursor);
-      const analysis = analyzeJsonDocument(text);
+    const analysis = analyzeJsonDocument(text);
 
-      const fromDocument = getDocumentSuggestions(
-        analysis,
-        context,
-        cursor,
-      );
+    const fromDocument = getDocumentSuggestions(
+      analysis,
+      context,
+      cursor,
+    );
 
-      const suggestions = getJsonSuggestions(
-        context,
-        test.rules ?? [],
-        fromDocument.existingNames,
-        fromDocument.siblingNames,
-        fromDocument.valueSuggestions,
-        { analysis, cursor },
-      );
+    const suggestions = getJsonSuggestions(
+      context,
+      test.rules ?? [],
+      fromDocument.existingNames,
+      fromDocument.siblingNames,
+      fromDocument.valueSuggestions,
+      { analysis, cursor },
+    );
 
-      const actual = suggestions.map(identify);
+    const actual = suggestions.map(identify);
 
-      // Проверяем уникальность отдельно, чтобы сравнение
-      // наборов не скрыло повторные предложения.
-      if (new Set(actual).size !== actual.length) {
-        console.error(`✗ ${test.name}: есть дубликаты`, actual);
-        continue;
-      }
+    // Verify that the result does not contain duplicates.
+    expect(new Set(actual).size).toBe(actual.length);
 
-      const actualForComparison = test.checkOrder
-        ? actual
-        : [...actual].sort();
+    // Preserve the original order in ranking tests.
+    const actualForComparison = test.checkOrder
+      ? actual
+      : [...actual].sort();
 
-      const expectedForComparison = test.checkOrder
-        ? test.expected
-        : [...test.expected].sort();
+    const expectedForComparison = test.checkOrder
+      ? test.expected
+      : [...test.expected].sort();
 
-      const matches =
-        actualForComparison.length ===
-          expectedForComparison.length &&
-        actualForComparison.every(
-          (item, index) => item === expectedForComparison[index],
-        );
-
-      if (!matches) {
-        console.error(`✗ ${test.name}`, {
-          input: test.input,
-          context,
-          expected: test.expected,
-          actual,
-        });
-
-        continue;
-      }
-
-      passed++;
-      console.log(`✓ ${test.name}`);
-    } catch (error) {
-      console.error(`✗ ${test.name}: исключение`, error);
-    }
-  }
-
-  console.log(`Подсказки: пройдено ${passed}/${cases.length}`);
-
-  return {
-    passed,
-    failed: cases.length - passed,
-  };
-}
+    expect(actualForComparison).toEqual(expectedForComparison);
+  });
+});
