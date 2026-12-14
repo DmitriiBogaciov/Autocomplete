@@ -1,6 +1,7 @@
 import { Editor } from "draft-js";
 import { createPortal } from "react-dom";
 import "draft-js/dist/Draft.css";
+import { useState } from "react";
 
 import { useAutocomplete } from "./autocomplete/useAutocomplete";
 import {
@@ -23,7 +24,12 @@ function App() {
     handleModeChange,
     handleBeforeInput,
     handlePastedText,
+    autocompleteEnabled,
+    handleAutocompleteChange,
+    experiment,
   } = useAutocomplete(autocompleteConfig);
+
+  const [showExperiment, setShowExperiment] = useState<boolean>(false);
 
   return (
     <div
@@ -42,9 +48,7 @@ function App() {
           marginBottom: 24,
         }}
       >
-        <h1 style={{ margin: 0 }}>
-          Draft.js — Autocomplete
-        </h1>
+        <h1 style={{ margin: 0 }}>Draft.js — Autocomplete</h1>
 
         <a
           href="https://github.com/DmitriiBogaciov/Autocomplete"
@@ -73,7 +77,6 @@ function App() {
           >
             <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.73 10.73 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
           </svg>
-
           View on GitHub
         </a>
       </header>
@@ -85,9 +88,10 @@ function App() {
           textAlign: "left",
         }}
       >
-        Document mode: {" "}
+        Document mode:{" "}
         <select
           value={mode}
+          disabled={experiment.isRunning}
           onChange={(event) => {
             const nextMode = event.target.value;
 
@@ -100,6 +104,94 @@ function App() {
           <option value="json">JSON</option>
         </select>
       </label>
+
+      <label
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          marginBottom: 16,
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={autocompleteEnabled}
+          disabled={mode !== "json" || experiment.isRunning}
+          onChange={(event) => handleAutocompleteChange(event.target.checked)}
+        />
+        Enable autocomplete
+      </label>
+
+      <button
+        type="button"
+        disabled={experiment.isRunning}
+        aria-expanded={showExperiment}
+        onClick={() => setShowExperiment((previous) => !previous)}
+        style={{
+          display: "block",
+          marginBottom: 16,
+        }}
+      >
+        {showExperiment ? "Hide experiment" : "Show experiment"}
+      </button>
+
+      {showExperiment && (
+        <section
+          style={{
+            border: "1px solid #ddd",
+            borderRadius: 8,
+            padding: 16,
+            marginBottom: 16,
+            textAlign: "left",
+          }}
+        >
+          <h3 style={{ marginTop: 0 }}>Editing experiment</h3>
+
+          <div
+            style={{
+              display: "flex",
+              gap: 8,
+            }}
+          >
+            <button
+              type="button"
+              disabled={experiment.isRunning || mode !== "json"}
+              onClick={() => experiment.startExperiment(autocompleteEnabled)}
+            >
+              Start experiment
+            </button>
+
+            <button
+              type="button"
+              disabled={!experiment.isRunning}
+              onClick={experiment.finishExperiment}
+            >
+              Finish experiment
+            </button>
+          </div>
+
+          <p>Status: {experiment.isRunning ? "Running" : "Not running"}</p>
+
+          {experiment.result && (
+            <div>
+              <p>
+                Autocomplete:{" "}
+                {experiment.result.autocompleteEnabled ? "Enabled" : "Disabled"}
+              </p>
+
+              <p>
+                Duration: {(experiment.result.duration / 1000).toFixed(2)} s
+              </p>
+
+              <p>Keystrokes: {experiment.result.keystrokes}</p>
+
+              <p>
+                Accepted suggestions: {experiment.result.acceptedSuggestions}
+              </p>
+            </div>
+          )}
+        </section>
+      )}
 
       {configurationErrors.length > 0 && (
         <div
@@ -189,8 +281,7 @@ function App() {
                     textAlign: "left",
                     overflowWrap: "anywhere",
                     cursor: "pointer",
-                    background:
-                      index === activeIndex ? "#dbeafe" : "#fff",
+                    background: index === activeIndex ? "#dbeafe" : "#fff",
                     color: "#111",
                   }}
                 >

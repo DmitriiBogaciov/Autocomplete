@@ -11,6 +11,7 @@ import { getDocumentSuggestions } from "./getDocumentSuggestions";
 import { getConfiguredSuggestions } from "./suggestions";
 import { insertJsonPastedText } from "./insertJsonPastedText";
 import { getJsonIndentation, getIndentUnit } from "./jsonIndentation";
+import { useExperiment } from "./useExperiment"
 
 import type { JsonSuggestion } from "./suggestions";
 import type { AutocompleteConfig } from "./configuration";
@@ -24,7 +25,9 @@ export function useAutocomplete(config: AutocompleteConfig) {
   const [activeIndex, setActiveIndex] = useState(-1);
   const [isDismissed, setIsDismissed] = useState(false);
   const [mode, setMode] = useState<EditorMode>("json");
+  const [autocompleteEnabled, setAutocompleteEnabled] = useState(true);
   const suggestionListRef = useRef<HTMLUListElement>(null);
+  const experiment = useExperiment();
 
   const jsonInput = useMemo(
     () => (mode === "json" ? getJsonEditorInput(editorState) : null),
@@ -183,6 +186,7 @@ export function useAutocomplete(config: AutocompleteConfig) {
 
   const suggestions = useMemo<JsonSuggestion[]>(() => {
     if (
+      !autocompleteEnabled ||
       !jsonContext ||
       !jsonInput ||
       isDismissed ||
@@ -197,6 +201,7 @@ export function useAutocomplete(config: AutocompleteConfig) {
       cursor: jsonInput.cursor,
     });
   }, [
+    autocompleteEnabled,
     jsonContext,
     jsonInput,
     isDismissed,
@@ -214,6 +219,12 @@ export function useAutocomplete(config: AutocompleteConfig) {
     editorState,
     suggestions.length > 0,
   );
+
+  function handleAutocompleteChange(enabled: boolean) {
+    setAutocompleteEnabled(enabled);
+    setActiveIndex(-1);
+    setIsDismissed(false);
+  }
 
   function handleModeChange(nextMode: EditorMode) {
     if (nextMode === mode) {
@@ -234,6 +245,8 @@ export function useAutocomplete(config: AutocompleteConfig) {
     if (nextState === editorState) {
       return;
     }
+
+    experiment.recordAcceptedSuggestion();
 
     setEditorState(nextState);
     setActiveIndex(-1);
@@ -298,6 +311,13 @@ export function useAutocomplete(config: AutocompleteConfig) {
   }, [activeIndex, suggestions.length, suggestionPosition]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (
+      !event.nativeEvent.isComposing &&
+      !["Control", "Shift", "Alt", "Meta"].includes(event.key)
+    ) {
+      experiment.recordKeystroke();
+    }
+
     if (mode === "plain") {
       if (
         event.key === "Tab" &&
@@ -535,6 +555,7 @@ export function useAutocomplete(config: AutocompleteConfig) {
   return {
     editorState,
     mode,
+    autocompleteEnabled,
     editorContainerRef,
     suggestionListRef,
     suggestions,
@@ -546,5 +567,7 @@ export function useAutocomplete(config: AutocompleteConfig) {
     handleModeChange,
     handleBeforeInput,
     handlePastedText,
+    handleAutocompleteChange,
+    experiment,
   };
 }

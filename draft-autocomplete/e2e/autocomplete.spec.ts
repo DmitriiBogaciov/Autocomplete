@@ -528,4 +528,48 @@ test.describe("Autocomplete editor integration", () => {
       completedText,
     );
   });
+  test("Disables autocomplete without changing JSON mode", async ({ page }) => {
+    await page
+      .getByRole("checkbox", {
+        name: "Enable autocomplete",
+      })
+      .uncheck();
+
+    await expect(page.getByRole("combobox")).toHaveValue("json");
+
+    const editor = page
+      .getByTestId("editor-container")
+      .locator('[contenteditable="true"]');
+
+    await editor.click();
+    await editor.pressSequentially("{");
+    await editor.press("Enter");
+    await editor.pressSequentially('"meth');
+
+    await expect(editor).toContainText('"meth');
+
+    await expect(page.getByTestId("suggestion-list")).not.toBeVisible();
+  });
+
+  test("Restores autocomplete after enabling it again", async ({ page }) => {
+    const toggle = page.getByRole("checkbox", {
+      name: "Enable autocomplete",
+    });
+
+    await toggle.uncheck();
+    await toggle.check();
+
+    const editor = page
+      .getByTestId("editor-container")
+      .locator('[contenteditable="true"]');
+
+    await editor.click();
+    await editor.pressSequentially("{");
+    await editor.press("Enter");
+    await editor.pressSequentially('"meth');
+
+    await expect(
+      page.getByTestId("suggestion-list").getByText("method", { exact: true }),
+    ).toBeVisible();
+  });
 });
