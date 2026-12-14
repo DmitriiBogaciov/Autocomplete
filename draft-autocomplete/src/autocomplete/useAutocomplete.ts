@@ -11,7 +11,7 @@ import { getDocumentSuggestions } from "./getDocumentSuggestions";
 import { getConfiguredSuggestions } from "./suggestions";
 import { insertJsonPastedText } from "./insertJsonPastedText";
 import { getJsonIndentation, getIndentUnit } from "./jsonIndentation";
-import { useExperiment } from "./useExperiment"
+import { useExperiment } from "./useExperiment";
 
 import type { JsonSuggestion } from "./suggestions";
 import type { AutocompleteConfig } from "./configuration";
